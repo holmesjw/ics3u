@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knowledge Check: List Methods</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="h5p-container">
+        <div class="h5p-header">
+            <h2>Knowledge Check: List Methods</h2>
+            <p class="h5p-task-description">Review the list methods to test your knowledge.</p>
+        </div>
+
+        <div class="h5p-content card-container">
+            <div class="progress-indicator">Card <span id="current-card-num">1</span> of <span
+                    id="total-cards-num">5</span></div>
+
+            <div class="flashcard-scene p-4">
+                <div class="flashcard" id="flashcard">
+                    <div class="card-face card-front">
+                        <div class="card-content">
+                            <h3 style="color:#555; text-transform:uppercase; font-size:0.9em; margin-bottom:10px;">
+                                Question</h3>
+                            <code id="card-question">my_list.append("new")</code>
+                        </div>
+                    </div>
+                    <div class="card-face card-back">
+                        <div class="card-content">
+                            <h3 style="color:#555; text-transform:uppercase; font-size:0.9em; margin-bottom:10px;">
+                                Answer</h3>
+                            <div id="card-answer">Adds "new" to the end of the list.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls-area">
+                <button id="turn-btn" class="h5p-button h5p-action-button">Turn</button>
+
+                <div id="scoring-buttons" style="display:none;">
+                    <p style="margin-bottom:10px; font-weight:bold;">Did you get it right?</p>
+                    <button id="wrong-btn" class="h5p-button h5p-wrong-button">I was wrong</button>
+                    <button id="right-btn" class="h5p-button h5p-right-button">I got it</button>
+                </div>
+            </div>
+
+            <div id="final-screen" style="display:none;">
+                <h3>Activity Completed</h3>
+                <div id="final-score" class="final-score"></div>
+                <button id="retry-btn" class="h5p-button h5p-retry-button">Retry</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="../activity-a11y.js"></script>
+</body>
+
+</html>

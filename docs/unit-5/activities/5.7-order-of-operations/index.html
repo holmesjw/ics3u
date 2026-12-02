@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knowledge Check: Order of Operations</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="h5p-container">
+        <div class="h5p-header">
+            <h2>Knowledge Check: Order of Operations</h2>
+            <p class="h5p-task-description">Drag the lines of code into the correct order to: 1) Create a list ["B",
+                "A"], 2) Add "C", 3) Sort the list, 4) Remove the first item, 5) Print the result.</p>
+        </div>
+
+        <div class="h5p-content">
+            <ul class="sortable-list" id="sortable-list">
+                <!-- Initial Order: Incorrect (Fixed for consistency) -->
+                <!-- Correct Order IDs: 1, 2, 3, 4, 5 -->
+
+                <li class="sortable-item" draggable="true" data-id="3">
+                    <code>my_list.sort()</code>
+                    <span class="drag-handle">::</span>
+                </li>
+                <li class="sortable-item" draggable="true" data-id="5">
+                    <code>print(my_list) # Output: ['B', 'C']</code>
+                    <span class="drag-handle">::</span>
+                </li>
+                <li class="sortable-item" draggable="true" data-id="1">
+                    <code>my_list = ["B", "A"]</code>
+                    <span class="drag-handle">::</span>
+                </li>
+                <li class="sortable-item" draggable="true" data-id="4">
+                    <code>del my_list[0]</code>
+                    <span class="drag-handle">::</span>
+                </li>
+                <li class="sortable-item" draggable="true" data-id="2">
+                    <code>my_list.append("C")</code>
+                    <span class="drag-handle">::</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="h5p-footer">
+            <button id="check-btn" class="h5p-button h5p-check-button"> Check </button>
+            <button id="retry-btn" class="h5p-button h5p-retry-button" style="display:none;"> Retry </button>
+        </div>
+
+        <div id="feedback" class="h5p-feedback" style="display:none;"></div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="../activity-a11y.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knowledge Check: Choosing the Right Removal Tool</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="h5p-container">
+        <div class="h5p-header">
+            <h2>Knowledge Check: Choosing the Right Removal Tool</h2>
+            <p class="h5p-task-description">Read the sentences below and fill in the blank with the correct Python keyword: <code class="code-ref">del</code> or <code class="code-ref">.remove()</code>.</p>
+        </div>
+
+        <div class="h5p-content">
+            <div class="question-block">
+                <p>
+                    1. To remove an item from a list when you know its position or index, you use the 
+                    <input type="text" class="h5p-blank" data-answer="del" aria-label="Blank 1"> keyword.
+                </p>
+                <p>
+                    2. To remove an item from a list when you know its value (e.g., "milk"), you use the 
+                    <input type="text" class="h5p-blank" data-answer=".remove()" aria-label="Blank 2"> method.
+                </p>
+                <p>
+                    3. If you have the list <code>tasks = ['laundry', 'dishes']</code> and you want to remove the first item, you would write 
+                    <input type="text" class="h5p-blank" data-answer="del" aria-label="Blank 3"> <code>tasks[0]</code>.
+                </p>
+                <p>
+                    4. If you have the list <code>tasks = ['laundry', 'dishes']</code> and you want to remove 'dishes', you would write 
+                    <code>tasks.</code><input type="text" class="h5p-blank" data-answer="remove()" aria-label="Blank 4"><code>('dishes')</code>.
+                </p>
+            </div>
+        </div>
+
+        <div class="h5p-footer">
+            <button id="check-btn" class="h5p-button h5p-check-button"> Check </button>
+            <button id="retry-btn" class="h5p-button h5p-retry-button" style="display:none;"> Retry </button>
+        </div>
+        
+        <div id="feedback" class="h5p-feedback" style="display:none;"></div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="../activity-a11y.js"></script>
+</body>
+</html>

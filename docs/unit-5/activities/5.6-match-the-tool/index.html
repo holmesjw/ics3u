@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knowledge Check: Match the Tool to the Job</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="h5p-container">
+        <div class="h5p-header">
+            <h2>Knowledge Check: Match the Tool to the Job</h2>
+            <p class="h5p-task-description">Drag the Python code snippet on the left to the correct description of what
+                it does on the right.</p>
+        </div>
+
+        <div class="h5p-content dnd-layout">
+
+            <div class="draggable-container">
+                <h3>Code Snippets</h3>
+                <div class="draggable-list">
+                    <!-- Pair 1 -->
+                    <div class="draggable-item" draggable="true" id="drag-1" data-match="1">
+                        <code>num_items = len(my_list)</code>
+                    </div>
+                    <!-- Pair 2 -->
+                    <div class="draggable-item" draggable="true" id="drag-2" data-match="2">
+                        <code>my_list.sort()</code>
+                    </div>
+                    <!-- Pair 3 -->
+                    <div class="draggable-item" draggable="true" id="drag-3" data-match="3">
+                        <code>last_item = my_list.pop()</code>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dropzone-container">
+                <h3>Descriptions</h3>
+                <div class="dropzone-list">
+                    <!-- Pair 1 Target -->
+                    <div class="dropzone-wrapper">
+                        <div class="dropzone-text">Gets the number of items in a list.</div>
+                        <div class="dropzone" data-match="1"></div>
+                    </div>
+                    <!-- Pair 2 Target -->
+                    <div class="dropzone-wrapper">
+                        <div class="dropzone-text">Permanently sorts a list alphabetically or numerically.</div>
+                        <div class="dropzone" data-match="2"></div>
+                    </div>
+                    <!-- Pair 3 Target -->
+                    <div class="dropzone-wrapper">
+                        <div class="dropzone-text">Removes the last item from a list and gives it back to you.</div>
+                        <div class="dropzone" data-match="3"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="h5p-footer">
+            <button id="check-btn" class="h5p-button h5p-check-button"> Check </button>
+            <button id="retry-btn" class="h5p-button h5p-retry-button" style="display:none;"> Retry </button>
+        </div>
+
+        <div id="feedback" class="h5p-feedback" style="display:none;"></div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="../activity-a11y.js"></script>
+</body>
+
+</html>

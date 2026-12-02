@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knowledge Check: Find the Index!</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="h5p-container">
+        <div class="h5p-header">
+            <div class="h5p-title">Knowledge Check: Find the Index!</div>
+            <div class="h5p-progress">
+                <span id="current-question-num">1</span> of <span id="total-questions-num">4</span>
+            </div>
+        </div>
+
+        <div class="h5p-content">
+            <div class="h5p-context-box">
+                <p>Use the following Python list to answer all the questions below:</p>
+                <code
+                    class="context-code">avengers = ["Iron Man", "Captain America", "Thor", "Hulk", "Black Widow"]</code>
+            </div>
+
+            <div id="question-container" class="h5p-question-container">
+                <!-- Question will be injected here -->
+                <h3 id="question-text" class="question-text"></h3>
+                <div id="options-container" class="options-container"></div>
+            </div>
+
+            <div id="feedback-container" class="h5p-feedback-area hidden">
+                <div id="feedback-icon" class="feedback-icon"></div>
+                <div id="feedback-text" class="feedback-text"></div>
+            </div>
+
+            <div id="results-screen" class="h5p-results-screen hidden">
+                <h2>Quiz Completed!</h2>
+                <div class="final-score">You got <span id="final-score">0</span> out of <span id="final-total">0</span>
+                </div>
+                <button id="retry-btn" class="h5p-button h5p-retry-button">
+                    <span class="h5p-icon-retry"></span> Retry
+                </button>
+            </div>
+
+            <div class="h5p-footer">
+                <button id="check-btn" class="h5p-button h5p-check-button" disabled>
+                    <span class="h5p-icon-check"></span> Check
+                </button>
+                <button id="next-btn" class="h5p-button h5p-next-button hidden">
+                    Next <span class="h5p-icon-arrow-right"></span>
+                </button>
+                <button id="finish-btn" class="h5p-button h5p-finish-button hidden">
+                    Finish <span class="h5p-icon-star"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="../activity-a11y.js"></script>
+</body>
+
+</html>

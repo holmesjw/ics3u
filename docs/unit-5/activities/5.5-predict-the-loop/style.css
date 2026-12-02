@@ -1,0 +1,175 @@
+body {
+    font-family: 'Open Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f2f5;
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    margin: 0;
+    color: #333;
+}
+
+.h5p-container {
+    background-color: #fff;
+    border: 1px solid #d3dee0;
+    border-radius: 4px;
+    padding: 20px 40px;
+    max-width: 800px;
+    width: 100%;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+
+.h5p-header h2 {
+    margin-top: 0;
+    color: #1a1a1a;
+    font-size: 1.5em;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 15px;
+}
+
+.h5p-task-description {
+    font-size: 1.1em;
+    margin-bottom: 25px;
+    color: #444;
+}
+
+.code-block {
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 4px;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.code-block pre {
+    margin: 0;
+    font-family: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
+    font-size: 1em;
+    color: #212529;
+}
+
+.output-block {
+    font-family: Consolas, Monaco, 'Andale Mono', 'Ubuntu Mono', monospace;
+    background-color: #2b2b2b;
+    /* Dark terminal look for output */
+    color: #f8f9fa;
+    padding: 15px;
+    border-radius: 4px;
+}
+
+.output-block p {
+    margin: 5px 0;
+    display: flex;
+    align-items: center;
+}
+
+.h5p-blank {
+    border: 1px solid #a0a0a0;
+    border-radius: 4px;
+    padding: 5px 8px;
+    margin: 0 10px;
+    width: 60px;
+    /* Smaller width for numbers */
+    font-size: 1em;
+    font-family: inherit;
+    transition: all 0.2s;
+    color: #000;
+    /* Ensure text is black even inside dark block */
+}
+
+.h5p-blank:focus {
+    border-color: #1a73d9;
+    box-shadow: 0 0 0 2px rgba(26, 115, 217, 0.2);
+    outline: none;
+    background-color: #fff;
+}
+
+.h5p-blank.correct {
+    background-color: #dff0d8;
+    border-color: #3c763d;
+    color: #3c763d;
+    padding-right: 25px;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%233c763d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>');
+    background-repeat: no-repeat;
+    background-position: right 5px center;
+}
+
+.h5p-blank.incorrect {
+    background-color: #f2dede;
+    border-color: #a94442;
+    color: #a94442;
+    text-decoration: line-through;
+}
+
+.h5p-footer {
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.h5p-button {
+    border: none;
+    border-radius: 20px;
+    padding: 10px 25px;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+}
+
+.h5p-check-button {
+    background-color: #1a73d9;
+    color: white;
+}
+
+.h5p-check-button:hover {
+    background-color: #105cb6;
+}
+
+.h5p-retry-button {
+    background-color: #1a73d9;
+    color: white;
+}
+
+.h5p-retry-button:hover {
+    background-color: #105cb6;
+}
+
+.h5p-feedback {
+    margin-top: 15px;
+    font-weight: bold;
+    font-size: 1.1em;
+}
+
+/* Animations */
+@keyframes shake {
+    0% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-5px);
+    }
+
+    50% {
+        transform: translateX(5px);
+    }
+
+    75% {
+        transform: translateX(-5px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+}
+
+.shake {
+    animation: shake 0.4s ease-in-out;
+}

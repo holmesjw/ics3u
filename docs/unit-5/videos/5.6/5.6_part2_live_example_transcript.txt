@@ -1,0 +1,31 @@
+5.6 Power Tools for Lists
+
+Welcome back. In part two, we'll walk through the live example at the bottom of the lesson page, line by line.
+It adds a few more power tools: in, .count(), .index(), max(), min(), sum(), .insert() and .reverse().
+Here's the full program. Before reading it, let's just run it and see what it does.
+There's a lot of output, in four numbered sections. We'll match each section of output to the code that made it.
+At the top are two lists. An inventory of items, like in a video game, and a list of scores. Notice potion appears twice. That's on purpose.
+Tool 1 is the in keyword. It asks a yes-or-no question: is this item somewhere in the list?
+Potion is in the inventory, so this message prints.
+And not in flips the question. 'dragon' is not in the list, so we get the second message.
+Tool 2: .count() tells you how many times an item appears. There are two potions.
+.index() tells you where an item is. 'sword' is at index 3. Remember, counting starts at 0.
+Tool 3 works with numbers: len() counts, max() finds the highest, min() the lowest, and sum() adds them up.
+Put sum() and len() together to get the average. The :.1f rounds it to one decimal place.
+Tool 4: .insert(index, item) puts an item at a position and slides everything else over. 'compass' goes in at index 0.
+.reverse() flips the whole list back to front. Like .sort(), it changes the list in place.
+At the bottom, the program gives you three challenges. Let's do them together.
+Challenge one. Is shield in the inventory? I'll print the result of the in check directly.
+It prints True. An in check is a Boolean, so you can print it, or use it in an if statement.
+Challenge two. I'll add a new score of one hundred to the scores list on line five.
+Run it, and look at section three.
+Six items, the highest is now one hundred, and the average went up. I didn't change any of the math. The tools worked it out from the list.
+Challenge three. What if we look for an item that isn't there, like a helmet?
+The program crashes with a ValueError: 'helmet' is not in list.
+This is exactly why in is so useful. Check first, and only call .index() if the item is there.
+No crash this time. The program handles the missing helmet politely.
+Your power tools: in asks a True/False question. Use it before you remove or search, to avoid crashes.
+.count() tells you how many times, and .index() tells you where.
+len(), max(), min() and sum() summarize a list of numbers.
+And .insert() and .reverse() change the list in place.
+Now open the live example and try your own experiments. You'll use these tools in the Top 5 List activity next. Good luck!

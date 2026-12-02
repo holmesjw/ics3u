@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mark the Words</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for H5P look -->
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="h5p-container">
+        <div class="h5p-header">
+            <div class="h5p-title">Mark the Words</div>
+        </div>
+        
+        <div class="h5p-content">
+            <div class="h5p-instruction">
+                Read the code below. Click on all the lines that show a correctly defined Python list.
+            </div>
+
+            <div class="h5p-code-block" id="code-container">
+                <!-- Code lines will be injected here by JS -->
+            </div>
+
+            <div class="h5p-footer">
+                <button id="check-btn" class="h5p-button h5p-check-button">
+                    <span class="h5p-icon-check"></span> Check
+                </button>
+                <button id="retry-btn" class="h5p-button h5p-retry-button hidden">
+                    <span class="h5p-icon-retry"></span> Retry
+                </button>
+                <div id="feedback" class="h5p-feedback hidden">
+                    <div class="h5p-score-bar">
+                        <div class="h5p-score-fill" style="width: 0%"></div>
+                    </div>
+                    <div class="h5p-score-text">You got <span id="score">0</span> of <span id="total">0</span> correct</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="../activity-a11y.js"></script>
+</body>
+</html>

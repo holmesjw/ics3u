@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knowledge Check: Predict the Loop Output</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="h5p-container">
+        <div class="h5p-header">
+            <h2>Knowledge Check: Predict the Loop Output</h2>
+            <p class="h5p-task-description">Read the code below and fill in the blanks to show what the program will
+                print to the screen.</p>
+        </div>
+
+        <div class="h5p-content">
+            <div class="question-block">
+                <div class="code-block">
+                    <pre><code>scores = [85, 92, 78]
+for score in scores:
+    print(f"Next score is: {score}")</code></pre>
+                </div>
+
+                <h3>Output:</h3>
+                <div class="output-block">
+                    <p>Next score is: <input type="text" class="h5p-blank" data-answer="85" aria-label="Output line 1">
+                    </p>
+                    <p>Next score is: <input type="text" class="h5p-blank" data-answer="92" aria-label="Output line 2">
+                    </p>
+                    <p>Next score is: <input type="text" class="h5p-blank" data-answer="78" aria-label="Output line 3">
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="h5p-footer">
+            <button id="check-btn" class="h5p-button h5p-check-button"> Check </button>
+            <button id="retry-btn" class="h5p-button h5p-retry-button" style="display:none;"> Retry </button>
+        </div>
+
+        <div id="feedback" class="h5p-feedback" style="display:none;"></div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="../activity-a11y.js"></script>
+</body>
+
+</html>

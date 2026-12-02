@@ -1,0 +1,118 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:07.531
+Welcome back. In part two, we'll walk through the live example at the bottom of the lesson page, line by line.
+
+2
+00:00:07.875 --> 00:00:14.062
+It adds a few more power tools: in, .count(), .index(), max(), min(), sum(), .insert() and .reverse().
+
+3
+00:00:14.417 --> 00:00:19.345
+Here's the full program. Before reading it, let's just run it and see what it does.
+
+4
+00:00:19.708 --> 00:00:26.386
+There's a lot of output, in four numbered sections. We'll match each section of output to the code that made it.
+
+5
+00:00:26.750 --> 00:00:36.563
+At the top are two lists. An inventory of items, like in a video game, and a list of scores. Notice potion appears twice. That's on purpose.
+
+6
+00:00:36.917 --> 00:00:43.445
+Tool 1 is the in keyword. It asks a yes-or-no question: is this item somewhere in the list?
+
+7
+00:00:43.792 --> 00:00:47.184
+Potion is in the inventory, so this message prints.
+
+8
+00:00:47.542 --> 00:00:53.110
+And not in flips the question. 'dragon' is not in the list, so we get the second message.
+
+9
+00:00:53.458 --> 00:00:58.728
+Tool 2: .count() tells you how many times an item appears. There are two potions.
+
+10
+00:00:59.083 --> 00:01:10.219
+.index() tells you where an item is. 'sword' is at index 3. Remember, counting starts at 0.
+
+11
+00:01:10.583 --> 00:01:18.967
+Tool 3 works with numbers: len() counts, max() finds the highest, min() the lowest, and sum() adds them up.
+
+12
+00:01:19.333 --> 00:01:26.971
+Put sum() and len() together to get the average. The :.1f rounds it to one decimal place.
+
+13
+00:01:27.333 --> 00:01:37.467
+Tool 4: .insert(index, item) puts an item at a position and slides everything else over. 'compass' goes in at index 0.
+
+14
+00:01:37.833 --> 00:01:43.529
+.reverse() flips the whole list back to front. Like .sort(), it changes the list in place.
+
+15
+00:01:43.875 --> 00:01:48.355
+At the bottom, the program gives you three challenges. Let's do them together.
+
+16
+00:01:48.708 --> 00:01:54.490
+Challenge one. Is shield in the inventory? I'll print the result of the in check directly.
+
+17
+00:01:54.833 --> 00:02:01.063
+It prints True. An in check is a Boolean, so you can print it, or use it in an if statement.
+
+18
+00:02:01.417 --> 00:02:06.963
+Challenge two. I'll add a new score of one hundred to the scores list on line five.
+
+19
+00:02:07.333 --> 00:02:09.211
+Run it, and look at section three.
+
+20
+00:02:09.542 --> 00:02:18.352
+Six items, the highest is now one hundred, and the average went up. I didn't change any of the math. The tools worked it out from the list.
+
+21
+00:02:18.708 --> 00:02:23.167
+Challenge three. What if we look for an item that isn't there, like a helmet?
+
+22
+00:02:23.500 --> 00:02:27.596
+The program crashes with a ValueError: 'helmet' is not in list.
+
+23
+00:02:27.958 --> 00:02:35.446
+This is exactly why in is so useful. Check first, and only call .index() if the item is there.
+
+24
+00:02:35.792 --> 00:02:40.208
+No crash this time. The program handles the missing helmet politely.
+
+25
+00:02:40.542 --> 00:02:49.075
+Your power tools: in asks a True/False question. Use it before you remove or search, to avoid crashes.
+
+26
+00:02:49.417 --> 00:02:52.937
+.count() tells you how many times, and .index() tells you where.
+
+27
+00:02:53.292 --> 00:02:56.897
+len(), max(), min() and sum() summarize a list of numbers.
+
+28
+00:02:57.250 --> 00:03:00.279
+And .insert() and .reverse() change the list in place.
+
+29
+00:03:00.625 --> 00:03:09.926
+Now open the live example and try your own experiments. You'll use these tools in the Top 5 List activity next. Good luck!
+

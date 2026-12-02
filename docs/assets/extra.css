@@ -1,0 +1,52 @@
+/* ---------- Embedded layout (inside Brightspace) ---------- */
+.open-new-tab { display: none; }
+html.embedded .open-new-tab {
+  display: block;
+  margin: 0 0 1rem;
+  text-align: right;
+  font-size: .8rem;
+}
+html.embedded .md-header,
+html.embedded .md-tabs,
+html.embedded .md-sidebar,
+html.embedded .md-footer,
+html.embedded .md-top { display: none !important; }
+html.embedded .md-main__inner { margin-top: 0; }
+html.embedded .md-content { max-width: none; }
+html.embedded .md-content__inner { margin: 0 .8rem 1.2rem; padding-top: .4rem; }
+html.embedded .md-content__inner > h1:first-of-type { margin-top: 0; }
+
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* ---------- Readability ---------- */
+.md-typeset { font-size: .85rem; line-height: 1.7; }
+.md-typeset code { font-size: .9em; }
+.md-typeset a:focus-visible,
+.md-typeset button:focus-visible,
+.md-typeset iframe:focus-visible { outline: 3px solid var(--md-accent-fg-color); outline-offset: 2px; }
+
+/* ---------- Embedded activities, editors and videos ---------- */
+.embed-frame {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 1rem 0 .4rem;
+  background: var(--md-code-bg-color);
+}
+.embed-frame iframe { display: block; width: 100%; border: 0; }
+.embed-frame iframe.activity { height: 520px; background: #fff; }
+.embed-frame iframe.editor { height: 480px; }
+@media (max-width: 600px) {
+  .embed-frame iframe.editor { height: 560px; }
+}
+.embed-links { font-size: .75rem; margin: 0 0 1.5rem; }
+
+.md-typeset video {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  background: #000;
+}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block extrahead %}
+  {{ super() }}
+  <script>
+    /* Runs before the page paints: when this page is shown inside Brightspace
+       (or any frame), switch to the compact "embedded" layout. Add ?embed=1 to
+       any URL to preview this layout in a normal tab. */
+    (function () {
+      var framed = false;
+      try { framed = window.self !== window.top; } catch (e) { framed = true; }
+      if (framed || /[?&]embed=1\b/.test(location.search)) {
+        document.documentElement.classList.add("embedded");
+      }
+    })();
+  </script>
+{% endblock %}
+
+{% block content %}
+  <p class="open-new-tab">
+    <a href="{{ page.canonical_url or page.abs_url or '' }}" target="_blank" rel="noopener" data-open-new-tab>
+      Open this lesson in a new tab<span class="visually-hidden"> (opens in a new window)</span> ↗
+    </a>
+  </p>
+  {{ super() }}
+{% endblock %}

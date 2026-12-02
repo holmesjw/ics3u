@@ -1,0 +1,138 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.928
+Hi everyone, welcome to lesson five point six, Power Tools for Lists.
+
+2
+00:00:05.292 --> 00:00:12.886
+In this video we'll look at three tools you'll use all the time: len(), .sort() and .pop().
+
+3
+00:00:13.250 --> 00:00:16.471
+Use len() to count how many items are in a list.
+
+4
+00:00:16.833 --> 00:00:19.095
+Use .sort() to put a list in order.
+
+5
+00:00:19.458 --> 00:00:24.002
+And use .pop() to remove an item, and get that item back so you can use it.
+
+6
+00:00:24.333 --> 00:00:29.069
+Open Thonny and code along with me. Pause the video whenever you need to.
+
+7
+00:00:29.417 --> 00:00:32.083
+Let's start with a list of players on a team.
+
+8
+00:00:32.417 --> 00:00:37.131
+To count them, I pass the list into len(). len is short for length.
+
+9
+00:00:37.500 --> 00:00:39.889
+Then I'll print the result with an f-string.
+
+10
+00:00:40.250 --> 00:00:41.423
+Let's run it.
+
+11
+00:00:41.792 --> 00:00:45.397
+Python counted the items for us. There are four players.
+
+12
+00:00:45.750 --> 00:00:51.019
+Here's why that matters. Lists change. Watch what happens if I add a fifth player.
+
+13
+00:00:51.375 --> 00:00:54.938
+I'll add Ethan to the end of the list, then run it again.
+
+14
+00:00:55.292 --> 00:01:02.438
+Now it says five. I never had to change a number myself. len() always gives the current size of the list.
+
+15
+00:01:02.792 --> 00:01:06.845
+Next, sorting. Here's a list of test scores in a random order.
+
+16
+00:01:07.208 --> 00:01:11.176
+.sort() is a method, so it goes after the list name with a dot.
+
+17
+00:01:11.542 --> 00:01:12.352
+Run it.
+
+18
+00:01:12.750 --> 00:01:20.366
+The scores are now smallest to largest. Notice .sort() changed the original list. That's called sorting in place.
+
+19
+00:01:20.708 --> 00:01:24.591
+Want the highest score first? Pass in reverse=True.
+
+20
+00:01:24.958 --> 00:01:27.028
+Now the hundred is at the front.
+
+21
+00:01:27.375 --> 00:01:30.404
+Here's a mistake I see every year. Watch this.
+
+22
+00:01:30.750 --> 00:01:34.889
+We get None! .sort() changes the list, but it doesn't give anything back.
+
+23
+00:01:35.250 --> 00:01:41.330
+So never write scores = scores.sort(). Just call scores.sort() on its own line.
+
+24
+00:01:41.667 --> 00:01:45.123
+Last tool: .pop(). It does two jobs at once.
+
+25
+00:01:45.458 --> 00:01:52.157
+It removes an item from the list, and it hands that item back to you, so you can store it in a variable.
+
+26
+00:01:52.500 --> 00:01:56.553
+Let's print both the item we removed, and what's left in the list.
+
+27
+00:01:56.917 --> 00:02:03.274
+With no index, .pop() takes the last item. Charlie was removed, and we still have his name to use.
+
+28
+00:02:03.625 --> 00:02:08.126
+You can also give .pop() an index. Index 0 is the first item.
+
+29
+00:02:08.458 --> 00:02:11.658
+Alice came off the front, and only Bob is left.
+
+30
+00:02:12.000 --> 00:02:18.741
+Think of a deck of cards: .pop() is like drawing the top card. It leaves the deck and it's now in your hand.
+
+31
+00:02:19.083 --> 00:02:23.563
+Quick recap. len() gives the number of items, and it's always up to date.
+
+32
+00:02:23.917 --> 00:02:28.589
+.sort() changes the list in place. Don't save its result, because it's None.
+
+33
+00:02:28.958 --> 00:02:33.737
+.pop() removes an item and gives it back. No index means the last item.
+
+34
+00:02:34.083 --> 00:02:43.470
+Next, try the matching game on the lesson page. Then watch part two, where we walk through the live example and a few more power tools. See you there!
+

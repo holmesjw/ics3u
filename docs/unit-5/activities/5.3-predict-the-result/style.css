@@ -1,0 +1,210 @@
+:root {
+    --h5p-blue: #1a73d9;
+    --h5p-blue-hover: #155cb0;
+    --h5p-gray-bg: #f5f5f5;
+    --h5p-border: #dcdcdc;
+    --h5p-text: #333;
+    --h5p-correct: #9dd8bb;
+    --h5p-correct-dark: #2d8a48;
+    --h5p-incorrect: #f7d0d0;
+    --h5p-incorrect-dark: #b71c1c;
+    --h5p-input-bg: #fff;
+    --h5p-input-border: #a0a0a0;
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: transparent;
+    color: var(--h5p-text);
+}
+
+.h5p-container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #fff;
+    border: 1px solid var(--h5p-border);
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.h5p-header {
+    background: var(--h5p-gray-bg);
+    padding: 10px 20px;
+    border-bottom: 1px solid var(--h5p-border);
+}
+
+.h5p-title {
+    font-weight: 600;
+    font-size: 1.1em;
+}
+
+.h5p-content {
+    padding: 20px;
+}
+
+.h5p-instruction {
+    margin-bottom: 25px;
+    font-size: 1.1em;
+}
+
+.h5p-challenge {
+    margin-bottom: 30px;
+}
+
+.challenge-title {
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #555;
+}
+
+.code-block {
+    font-family: 'Consolas', 'Monaco', monospace;
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 4px;
+    padding: 15px;
+    white-space: pre-wrap;
+    line-height: 1.8;
+    color: #333;
+}
+
+.keyword {
+    color: #000080;
+    font-weight: bold;
+}
+
+.string {
+    color: #008000;
+    font-weight: bold;
+}
+
+.comment {
+    color: #808080;
+    font-style: italic;
+}
+
+.h5p-input {
+    border: 1px solid var(--h5p-input-border);
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-family: inherit;
+    font-size: 0.95em;
+    width: 120px;
+    margin: 0 2px;
+    background-color: var(--h5p-input-bg);
+    transition: all 0.2s;
+}
+
+.h5p-input.wide {
+    width: 250px;
+}
+
+.h5p-input:focus {
+    outline: none;
+    border-color: var(--h5p-blue);
+    box-shadow: 0 0 0 2px rgba(26, 115, 217, 0.2);
+}
+
+/* Validation States */
+.h5p-input.correct {
+    background-color: var(--h5p-correct);
+    border-color: var(--h5p-correct-dark);
+    color: #000;
+    padding-right: 25px;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%232d8a48" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>');
+    background-repeat: no-repeat;
+    background-position: right 5px center;
+}
+
+.h5p-input.wrong {
+    background-color: var(--h5p-incorrect);
+    border-color: var(--h5p-incorrect-dark);
+    color: #000;
+    padding-right: 25px;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="%23b71c1c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>');
+    background-repeat: no-repeat;
+    background-position: right 5px center;
+}
+
+.feedback-inline {
+    margin-top: 5px;
+    font-size: 0.9em;
+    font-weight: 600;
+}
+
+.feedback-inline.correct {
+    color: var(--h5p-correct-dark);
+}
+
+.feedback-inline.wrong {
+    color: var(--h5p-incorrect-dark);
+}
+
+.feedback-inline.hidden {
+    display: none;
+}
+
+.h5p-footer {
+    border-top: 1px solid var(--h5p-border);
+    padding-top: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.h5p-button {
+    background-color: var(--h5p-blue);
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.h5p-button:hover {
+    background-color: var(--h5p-blue-hover);
+}
+
+.h5p-button.hidden {
+    display: none;
+}
+
+.h5p-global-feedback {
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.h5p-global-feedback.hidden {
+    display: none;
+}
+
+.h5p-score-bar {
+    flex-grow: 1;
+    height: 10px;
+    background-color: #e0e0e0;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.h5p-score-fill {
+    height: 100%;
+    background-color: var(--h5p-correct-dark);
+    transition: width 0.5s ease-out;
+}
+
+.h5p-score-text {
+    font-weight: bold;
+    white-space: nowrap;
+}

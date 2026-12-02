@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knowledge Check: Predict the Result!</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="h5p-container">
+        <div class="h5p-header">
+            <div class="h5p-title">Knowledge Check: Predict the Result!</div>
+        </div>
+
+        <div class="h5p-content">
+            <div class="h5p-instruction">
+                Read the code snippets below and fill in the blanks to show what the list will look like after the code
+                has run.
+            </div>
+
+            <!-- Challenge 1 -->
+            <div class="h5p-challenge">
+                <div class="challenge-title">Challenge 1</div>
+                <div class="code-block">
+                    <span class="keyword">heroes</span> = [<span class="string">"Batman"</span>, <span
+                        class="string">"Superman"</span>, <span class="string">"Wonder Woman"</span>]
+                    <span class="keyword">heroes</span>[1] = <span class="string">"Spider-Man"</span>
+                    <span class="comment"># After this code runs, the list will be:</span>
+                    <span class="comment"># ['Batman', <input type="text" class="h5p-input" data-id="1"
+                            placeholder="...">, 'Wonder Woman']</span>
+                </div>
+                <div class="feedback-inline hidden" id="feedback-1"></div>
+            </div>
+
+            <!-- Challenge 2 -->
+            <div class="h5p-challenge">
+                <div class="challenge-title">Challenge 2</div>
+                <div class="code-block">
+                    <span class="keyword">shopping_list</span> = [<span class="string">"soda"</span>, <span
+                        class="string">"chips"</span>]
+                    <span class="keyword">shopping_list</span>.append(<span class="string">"ice cream"</span>)
+                    <span class="comment"># After this code runs, the list will be:</span>
+                    <span class="comment"># ['soda', 'chips', <input type="text" class="h5p-input" data-id="2"
+                            placeholder="...">]</span>
+                </div>
+                <div class="feedback-inline hidden" id="feedback-2"></div>
+            </div>
+
+            <!-- Challenge 3 -->
+            <div class="h5p-challenge">
+                <div class="challenge-title">Challenge 3</div>
+                <div class="code-block">
+                    <span class="keyword">scores</span> = [88, 92, 75]
+                    <span class="keyword">scores</span>[0] = 90
+                    <span class="keyword">scores</span>.append(100)
+                    <span class="comment"># After this code runs, the list will be:</span>
+                    <span class="comment"># <input type="text" class="h5p-input wide" data-id="3"
+                            placeholder="..."></span>
+                </div>
+                <div class="feedback-inline hidden" id="feedback-3"></div>
+            </div>
+
+            <div class="h5p-footer">
+                <button id="check-btn" class="h5p-button h5p-check-button">
+                    <span class="h5p-icon-check"></span> Check
+                </button>
+                <button id="retry-btn" class="h5p-button h5p-retry-button hidden">
+                    <span class="h5p-icon-retry"></span> Retry
+                </button>
+                <button id="solution-btn" class="h5p-button h5p-solution-button hidden">
+                    <span class="h5p-icon-eye"></span> Show Solution
+                </button>
+            </div>
+
+            <div id="global-feedback" class="h5p-global-feedback hidden">
+                <div class="h5p-score-bar">
+                    <div class="h5p-score-fill" style="width: 0%"></div>
+                </div>
+                <div class="h5p-score-text">You got <span id="score">0</span> of <span id="total">3</span> correct</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="../activity-a11y.js"></script>
+</body>
+
+</html>

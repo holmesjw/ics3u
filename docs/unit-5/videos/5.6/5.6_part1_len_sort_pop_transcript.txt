@@ -1,0 +1,36 @@
+5.6 Power Tools for Lists
+
+Hi everyone, welcome to lesson five point six, Power Tools for Lists.
+In this video we'll look at three tools you'll use all the time: len(), .sort() and .pop().
+Use len() to count how many items are in a list.
+Use .sort() to put a list in order.
+And use .pop() to remove an item, and get that item back so you can use it.
+Open Thonny and code along with me. Pause the video whenever you need to.
+Let's start with a list of players on a team.
+To count them, I pass the list into len(). len is short for length.
+Then I'll print the result with an f-string.
+Let's run it.
+Python counted the items for us. There are four players.
+Here's why that matters. Lists change. Watch what happens if I add a fifth player.
+I'll add Ethan to the end of the list, then run it again.
+Now it says five. I never had to change a number myself. len() always gives the current size of the list.
+Next, sorting. Here's a list of test scores in a random order.
+.sort() is a method, so it goes after the list name with a dot.
+Run it.
+The scores are now smallest to largest. Notice .sort() changed the original list. That's called sorting in place.
+Want the highest score first? Pass in reverse=True.
+Now the hundred is at the front.
+Here's a mistake I see every year. Watch this.
+We get None! .sort() changes the list, but it doesn't give anything back.
+So never write scores = scores.sort(). Just call scores.sort() on its own line.
+Last tool: .pop(). It does two jobs at once.
+It removes an item from the list, and it hands that item back to you, so you can store it in a variable.
+Let's print both the item we removed, and what's left in the list.
+With no index, .pop() takes the last item. Charlie was removed, and we still have his name to use.
+You can also give .pop() an index. Index 0 is the first item.
+Alice came off the front, and only Bob is left.
+Think of a deck of cards: .pop() is like drawing the top card. It leaves the deck and it's now in your hand.
+Quick recap. len() gives the number of items, and it's always up to date.
+.sort() changes the list in place. Don't save its result, because it's None.
+.pop() removes an item and gives it back. No index means the last item.
+Next, try the matching game on the lesson page. Then watch part two, where we walk through the live example and a few more power tools. See you there!
