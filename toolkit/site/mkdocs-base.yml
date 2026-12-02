@@ -1,0 +1,62 @@
+# Shared site settings for every course. A course's mkdocs.yml pulls this in with
+#   INHERIT: ../../toolkit/site/mkdocs-base.yml
+# and adds its own name, address, logo colour and lesson menu (nav).
+# MkDocs resolves the paths below relative to the COURSE's mkdocs.yml, and every
+# course lives at courses/<code>/, hence the ../../toolkit/ prefix.
+
+theme:
+  name: material
+  language: en
+  custom_dir: ../../toolkit/site/theme   # lesson-page template + assets/extra.css, assets/embed.js
+  font: false            # use system fonts: no calls to Google Fonts, faster in school networks
+  icon:
+    logo: material/language-python
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: blue
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: blue
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.footer      # Previous / Next lesson links
+    - navigation.indexes
+    - navigation.top
+    - content.code.copy      # copy button on every code sample
+    - search.highlight
+
+extra_css:
+  - assets/extra.css
+extra_javascript:
+  - assets/embed.js
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: false
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: false
+  - pymdownx.inlinehilite
+
+plugins:
+  - search
+
+hooks:
+  - ../../toolkit/site/hooks.py               # copies shared files (activity-a11y.js) into each unit's activities/
+
+# Knowledge-check activities are standalone pages shown in iframes, not menu items.
+not_in_nav: |
+  activities/
