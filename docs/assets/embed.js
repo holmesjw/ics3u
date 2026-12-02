@@ -18,8 +18,12 @@
     try {
       var doc = frame.contentDocument;
       if (!doc || !doc.body) return;
-      var h = Math.max(doc.body.scrollHeight, doc.documentElement.scrollHeight);
-      if (h > 0) frame.style.height = (h + 16) + "px";
+      // Measure the content itself. documentElement.scrollHeight would include
+      // the frame's own height and make the frame grow every time it is fitted.
+      var cs = doc.defaultView.getComputedStyle(doc.body);
+      var h = Math.ceil(doc.body.getBoundingClientRect().height +
+        parseFloat(cs.marginTop) + parseFloat(cs.marginBottom));
+      if (h > 0 && Math.abs(frame.offsetHeight - (h + 8)) > 4) frame.style.height = (h + 8) + "px";
     } catch (e) { /* different origin: keep the default height */ }
   }
 
