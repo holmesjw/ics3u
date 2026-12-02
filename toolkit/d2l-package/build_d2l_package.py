@@ -1,17 +1,22 @@
 #!/usr/bin/env python3
-"""Build a Brightspace (D2L) import package for one unit from the same Markdown
-the website uses, so both delivery options always carry identical content.
+"""Build a Brightspace (D2L) import package for one unit of any course, from the same
+Markdown the website uses, so both delivery options always carry identical content.
 
-    python tools/build_d2l_package.py            # builds dist/ICS3U-Unit5-D2L-package.zip
+    python toolkit/d2l-package/build_d2l_package.py ics3u unit-5
+        -> dist/ICS3U-Unit5-D2L-package.zip
+
+The first argument is the course folder under courses/, the second the unit folder
+under that course's docs/. The unit must be a section in the course's mkdocs.yml nav.
 
 Import in D2L: Course Admin > Import / Export / Copy Components > Import Components
 > upload the zip > select all > Continue.
 
 The package creates ONE new content module with an HTML topic per lesson. All of the
-package's files go in a single course-files folder (PKG_FOLDER), so nothing already in
+package's files go in a single course-files folder (e.g. Unit5-package/), so nothing already in
 the course is overwritten. Assessments (dropboxes, quizzes, discussions) are not
 included: the existing ones in the course stay as they are.
 """
+import argparse
 import re
 import shutil
 import sys
@@ -24,12 +29,8 @@ import markdown
 import yaml
 from pygments.formatters import HtmlFormatter
 
-ROOT = Path(__file__).resolve().parent.parent
-DOCS = ROOT / "docs"
-UNIT_DIR = "unit-5"
-MODULE_TITLE = "Unit 5 Lists (package version)"
-PKG_FOLDER = "Unit5-package"          # folder created in the course's Manage Files
-OUT = ROOT / "dist" / "ICS3U-Unit5-D2L-package.zip"
+ROOT = Path(__file__).resolve().parents[2]          # repository root
+SHARED_ACTIVITY_FILES = ROOT / "toolkit" / "activities"
 
 MD_EXTENSIONS = [
     "admonition", "attr_list", "md_in_html", "tables",
@@ -73,29 +74,46 @@ video { width: 100%; height: auto; border-radius: 8px; background: #000; }
 """
 
 
-def nav_lessons():
-    """Unit pages in the order given by mkdocs.yml, as (title, md path)."""
-    cfg = yaml.safe_load((ROOT / "mkdocs.yml").read_text())
+def load_config(course_dir: Path) -> dict:
+    # mkdocs.yml may use !!python tags; only plain keys are needed here.
+    class Loader(yaml.SafeLoader):
+        pass
+    Loader.add_multi_constructor("", lambda loader, suffix, node: None)
+    return yaml.load((course_dir / "mkdocs.yml").read_text(encoding="utf-8"), Loader=Loader)
+
+
+def unit_names(unit_dir: str, section_title: str):
+    """'unit-5', 'Unit 5 – Lists' -> ('Unit 5', 'Unit 5 Lists', 'Unit5')."""
+    m = re.search(r"(\d+)", unit_dir)
+    num = m.group(1) if m else unit_dir
+    short = f"Unit {num}"
+    long = re.sub(r"\s*[–—:-]\s*", " ", section_title).strip() or short
+    return short, long, f"Unit{num}"
+
+
+def nav_lessons(cfg: dict, unit_dir: str):
+    """(section title, [(title, md path), ...]) for the unit, in mkdocs.yml nav order."""
     for entry in cfg["nav"]:
         if isinstance(entry, dict):
-            (_, children), = entry.items()
-            if isinstance(children, list) and any(UNIT_DIR in str(c) for c in children):
+            (section, children), = entry.items()
+            if isinstance(children, list) and any(f"{unit_dir}/" in str(c) for c in children):
+                short = unit_names(unit_dir, section)[0]
                 out = []
                 for c in children:
                     if isinstance(c, str):
-                        out.append(("Unit 5 Overview", c))
+                        out.append((f"{short} Overview", c))
                     else:
                         (t, p), = c.items()
                         out.append((t, p))
-                return out
-    sys.exit("Unit not found in mkdocs.yml nav")
+                return section, out
+    sys.exit(f"{unit_dir} not found as a section in mkdocs.yml nav")
 
 
 def to_html(md_path: Path, title: str) -> str:
     text = md_path.read_text(encoding="utf-8")
     body = markdown.markdown(text, extensions=MD_EXTENSIONS, extension_configs=MD_CONFIG)
-    # Website paths are relative to a directory URL (/unit-5/lesson/); in D2L every
-    # page sits next to activities/ and videos/ in PKG_FOLDER.
+    # Website paths are relative to a directory URL (/unit-N/lesson/); in D2L every
+    # page sits next to activities/ and videos/ in the package folder.
     body = body.replace('"../activities/', '"activities/').replace('"../videos/', '"videos/')
     # Links between lessons: lesson.md -> lesson.html
     body = re.sub(r'href="([\w.\-]+)\.md"', r'href="\1.html"', body)
@@ -113,37 +131,59 @@ def to_html(md_path: Path, title: str) -> str:
 
 
 def main():
-    lessons = nav_lessons()
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("course", help="course folder under courses/, e.g. ics3u")
+    ap.add_argument("unit", help="unit folder under the course's docs/, e.g. unit-5")
+    args = ap.parse_args()
+
+    course_dir = ROOT / "courses" / args.course
+    if not (course_dir / "mkdocs.yml").exists():
+        sys.exit(f"No course at {course_dir.relative_to(ROOT)} (expected mkdocs.yml there)")
+    cfg = load_config(course_dir)
+    docs = course_dir / cfg.get("docs_dir", "docs")
+    code = ((cfg.get("extra") or {}).get("course") or {}).get("code") or args.course.upper()
+    section, lessons = nav_lessons(cfg, args.unit)
+    _, unit_long, unit_tag = unit_names(args.unit, section)
+    module_title = f"{unit_long} (package version)"
+    pkg_folder = f"{unit_tag}-package"           # folder created in the course's Manage Files
+    out = ROOT / "dist" / f"{code}-{unit_tag}-D2L-package.zip"
+
     build = ROOT / "dist" / "d2l-build"
     shutil.rmtree(build, ignore_errors=True)
-    pkg = build / PKG_FOLDER
+    pkg = build / pkg_folder
     pkg.mkdir(parents=True)
-    shutil.copytree(DOCS / UNIT_DIR / "activities", pkg / "activities")
-    shutil.copytree(DOCS / UNIT_DIR / "videos", pkg / "videos")
+    unit_src = docs / args.unit
+    if (unit_src / "activities").is_dir():
+        shutil.copytree(unit_src / "activities", pkg / "activities")
+        for f in SHARED_ACTIVITY_FILES.glob("*.js"):
+            shutil.copy2(f, pkg / "activities" / f.name)
+    if (unit_src / "videos").is_dir():
+        shutil.copytree(unit_src / "videos", pkg / "videos")
 
     items, resources = [], []
     for title, rel in lessons:
-        src = DOCS / rel
-        name = "unit-5-overview.html" if src.name == "index.md" else src.stem + ".html"
+        src = docs / rel
+        name = f"{args.unit}-overview.html" if src.name == "index.md" else src.stem + ".html"
         (pkg / name).write_text(to_html(src, title), encoding="utf-8")
         rid = "RES_" + uuid.uuid4().hex[:12]
         items.append(f'                <item identifier="ITEM_{rid}" identifierref="{rid}" completion_type="2">\n'
                      f'                    <title>{escape(title)}</title>\n                </item>')
         resources.append(f'        <resource identifier="{rid}" type="webcontent" d2l_2p0:material_type="content" '
-                         f'd2l_2p0:link_target="" href="{PKG_FOLDER}/{name}" title="" />')
+                         f'd2l_2p0:link_target="" href="{pkg_folder}/{name}" title="" />')
 
+    manifest_id = re.sub(r"\W", "_", f"{code}_{unit_tag}_PACKAGE").upper()
     manifest = f"""<?xml version="1.0" encoding="UTF-8"?>
-<manifest identifier="ICS3U_UNIT5_PACKAGE" xmlns:d2l_2p0="http://desire2learn.com/xsd/d2lcp_v2p0" xmlns:imsmd="http://www.imsglobal.org/xsd/imsmd_rootv1p2p1" xmlns="http://www.imsglobal.org/xsd/imscp_v1p1">
+<manifest identifier="{manifest_id}" xmlns:d2l_2p0="http://desire2learn.com/xsd/d2lcp_v2p0" xmlns:imsmd="http://www.imsglobal.org/xsd/imsmd_rootv1p2p1" xmlns="http://www.imsglobal.org/xsd/imscp_v1p1">
     <metadata>
         <imsmd:lom><imsmd:general>
-            <imsmd:title><imsmd:langstring xml:lang="en-ca">ICS3U {escape(MODULE_TITLE)}</imsmd:langstring></imsmd:title>
+            <imsmd:title><imsmd:langstring xml:lang="en-ca">{escape(code)} {escape(module_title)}</imsmd:langstring></imsmd:title>
             <imsmd:language>en-ca</imsmd:language>
         </imsmd:general></imsmd:lom>
     </metadata>
     <organizations default="d2l_orgs">
         <organization identifier="d2l_org">
             <item identifier="ITEM_MODULE" identifierref="RES_MODULE" completion_type="2">
-                <title>{escape(MODULE_TITLE)}</title>
+                <title>{escape(module_title)}</title>
 {chr(10).join(items)}
             </item>
         </organization>
@@ -156,13 +196,13 @@ def main():
 """
     (build / "imsmanifest.xml").write_text(manifest, encoding="utf-8")
 
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.unlink(missing_ok=True)
-    with zipfile.ZipFile(OUT, "w", zipfile.ZIP_DEFLATED) as z:
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.unlink(missing_ok=True)
+    with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
         for f in sorted(build.rglob("*")):
             if f.is_file():
                 z.write(f, f.relative_to(build).as_posix())
-    print(f"Built {OUT.relative_to(ROOT)} with {len(lessons)} topics")
+    print(f"Built {out.relative_to(ROOT)} with {len(lessons)} topics")
 
 
 if __name__ == "__main__":

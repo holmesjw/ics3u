@@ -1,4 +1,12 @@
 site/
+dist/
 __pycache__/
 .DS_Store
-dist/
+
+# Private, per-course material (raw D2L exports, course briefs). The repo is public.
+courses/*/private/*
+!courses/*/private/README.md
+# Belt and braces: never commit a D2L/Common Cartridge export anywhere.
+*.imscc
+D2LExport_*.zip
+D2LCCExport_*

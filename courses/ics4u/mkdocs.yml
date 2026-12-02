@@ -1,0 +1,33 @@
+# ICS4U course site (starts Feb 2027). Shared theme, Markdown features and plugins
+# come from the toolkit; this file only holds what is specific to the course.
+INHERIT: ../../toolkit/site/mkdocs-base.yml
+
+site_name: ICS4U Computer Science
+site_description: Lesson pages for the asynchronous ICS4U course. Assessments, discussions and grades live in Brightspace (D2L).
+# Not published yet. The address depends on how the repository is named; see README.md.
+site_url: https://holmesjw.github.io/ics3u/ics4u/
+copyright: Lesson content © the course teacher. Submit all work in Brightspace (D2L).
+
+theme:
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+extra:
+  course:
+    code: ICS4U
+
+nav:
+  - Home: index.md
