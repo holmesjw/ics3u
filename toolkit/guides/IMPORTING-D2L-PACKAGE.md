@@ -1,8 +1,12 @@
-# Importing the Unit 5 package into Brightspace (D2L)
+# Importing a unit package into Brightspace (D2L)
+
+The example below is ICS3U Unit 5; any course and unit works the same way.
+
+## ICS3U Unit 5
 
 `ICS3U-Unit5-D2L-package.zip` holds the same Unit 5 lessons as the website, as normal
 D2L HTML topics. Rebuild it any time from the Markdown with
-`python tools/build_d2l_package.py` (output goes to `dist/`).
+`python toolkit/d2l-package/build_d2l_package.py ics3u unit-5` (output goes to `dist/`).
 
 ## What it adds
 

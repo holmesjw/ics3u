@@ -1,31 +1,49 @@
-# Builds the site and publishes it to GitHub Pages on every push to main.
-# One-time setup: repo Settings > Pages > Source: "GitHub Actions".
+# Builds every course site on each push and pull request, and publishes to GitHub Pages
+# on pushes to main. One-time setup: repo Settings > Pages > Source: "GitHub Actions".
+#
+# Published layout (keeps the existing ICS3U addresses unchanged):
+#   ICS3U -> https://holmesjw.github.io/ics3u/
+# Other courses are built and checked but not published until their address is decided
+# (see README.md, "Publishing more than one course").
 name: Publish course site
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 permissions:
   contents: read
   pages: write
   id-token: write
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      NO_MKDOCS_2_WARNING: "1"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - run: mkdocs build --strict
+      - name: Check every course builds
+        run: |
+          for course in courses/*/; do
+            echo "::group::$course"
+            (cd "$course" && mkdocs build --strict -d "$RUNNER_TEMP/check/$(basename "$course")")
+            echo "::endgroup::"
+          done
+      - name: Build the published site (ICS3U at the root)
+        run: cd courses/ics3u && mkdocs build --strict -d "$GITHUB_WORKSPACE/site"
       - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
         with:
           path: site
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     environment:

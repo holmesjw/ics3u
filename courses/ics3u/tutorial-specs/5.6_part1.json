@@ -1,0 +1,226 @@
+{
+ "course": "ICS3U  ·  Introduction to Computer Science",
+ "title": "5.6 Power Tools for Lists",
+ "subtitle": "Part 1:  `len()`,  `.sort()`  and  `.pop()`",
+ "file": "power_tools.py",
+ "code_size": 32,
+ "output_name": "5.6_part1_len_sort_pop",
+ "scenes": [
+  {
+   "type": "title",
+   "part": "Video 1 of 2  ·  about 3 minutes",
+   "beats": [
+    {
+     "say": "Hi everyone, welcome to lesson five point six, Power Tools for Lists."
+    },
+    {
+     "say": "In this video we'll look at three tools you'll use all the time: the len function, the sort method, and the pop method.",
+     "caption": "In this video we'll look at three tools you'll use all the time: len(), .sort() and .pop()."
+    }
+   ]
+  },
+  {
+   "type": "slide",
+   "heading": "By the end of this video you can…",
+   "beats": [
+    {
+     "bullet": "Use `len()` to count the items in a list",
+     "say": "Use len to count how many items are in a list.",
+     "caption": "Use len() to count how many items are in a list."
+    },
+    {
+     "bullet": "Use `.sort()` to put a list in order",
+     "say": "Use sort to put a list in order.",
+     "caption": "Use .sort() to put a list in order."
+    },
+    {
+     "bullet": "Use `.pop()` to remove an item and get it back",
+     "say": "And use pop to remove an item, and get that item back so you can use it.",
+     "caption": "And use .pop() to remove an item, and get that item back so you can use it."
+    },
+    {
+     "say": "Open Thonny and code along with me. Pause the video whenever you need to.",
+     "pause": 0.5
+    }
+   ]
+  },
+  {
+   "type": "code",
+   "code": "",
+   "beats": [
+    {
+     "say": "Let's start with a list of players on a team.",
+     "type_code": "# Tool 1: len()\nplayers = [\"Alice\", \"Bob\", \"Charlie\", \"Diana\"]\n"
+    },
+    {
+     "say": "To count them, I pass the list into the len function. Len is short for length.",
+     "caption": "To count them, I pass the list into len(). len is short for length.",
+     "type_code": "num_players = len(players)\n"
+    },
+    {
+     "say": "Then I'll print the result with an f-string.",
+     "type_code": "print(f\"There are {num_players} players on the team.\")\n"
+    },
+    {
+     "say": "Let's run it.",
+     "run": true
+    },
+    {
+     "say": "Python counted the items for us. There are four players.",
+     "highlight": [
+      3,
+      3
+     ]
+    },
+    {
+     "say": "Here's why that matters. Lists change. Watch what happens if I add a fifth player.",
+     "highlight": []
+    },
+    {
+     "insert_after": {
+      "anchor": "\"Diana\"",
+      "text": ", \"Ethan\""
+     },
+     "highlight": [
+      2,
+      2
+     ],
+     "say": "I'll add Ethan to the end of the list, then run it again.",
+     "run": true
+    },
+    {
+     "say": "Now it says five. I never had to change a number myself. Len always gives the current size of the list.",
+     "caption": "Now it says five. I never had to change a number myself. len() always gives the current size of the list.",
+     "highlight": [
+      3,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "type": "code",
+   "code": "",
+   "beats": [
+    {
+     "say": "Next, sorting. Here's a list of test scores in a random order.",
+     "type_code": "# Tool 2: .sort()\nscores = [92, 85, 100, 78]\n"
+    },
+    {
+     "say": "Sort is a method, so it goes after the list name with a dot.",
+     "caption": ".sort() is a method, so it goes after the list name with a dot.",
+     "type_code": "scores.sort()\nprint(scores)\n"
+    },
+    {
+     "say": "Run it.",
+     "run": true
+    },
+    {
+     "say": "The scores are now smallest to largest. Notice that sort changed the original list. That's called sorting in place.",
+     "caption": "The scores are now smallest to largest. Notice .sort() changed the original list. That's called sorting in place.",
+     "highlight": [
+      3,
+      3
+     ]
+    },
+    {
+     "say": "Want the highest score first? Pass in reverse equals True.",
+     "caption": "Want the highest score first? Pass in reverse=True.",
+     "type_code": "\nscores.sort(reverse=True)\nprint(scores)\n",
+     "highlight": []
+    },
+    {
+     "run": true,
+     "say": "Now the hundred is at the front."
+    },
+    {
+     "say": "Here's a mistake I see every year. Watch this.",
+     "type_code": "\nresult = scores.sort()\nprint(result)\n"
+    },
+    {
+     "run": true,
+     "say": "We get None! Sort changes the list, but it doesn't give anything back.",
+     "caption": "We get None! .sort() changes the list, but it doesn't give anything back.",
+     "highlight": [
+      10,
+      11
+     ],
+     "shell_highlight": [
+      "None"
+     ]
+    },
+    {
+     "say": "So never write scores equals scores dot sort. Just call scores dot sort on its own line.",
+     "caption": "So never write scores = scores.sort(). Just call scores.sort() on its own line."
+    }
+   ]
+  },
+  {
+   "type": "code",
+   "code": "",
+   "beats": [
+    {
+     "say": "Last tool: pop. Pop does two jobs at once.",
+     "caption": "Last tool: .pop(). It does two jobs at once.",
+     "type_code": "# Tool 3: .pop()\nplayers = [\"Alice\", \"Bob\", \"Charlie\"]\n"
+    },
+    {
+     "say": "It removes an item from the list, and it hands that item back to you, so you can store it in a variable.",
+     "type_code": "last_player = players.pop()\n"
+    },
+    {
+     "type_code": "print(f\"We removed: {last_player}\")\nprint(f\"The list is now: {players}\")\n",
+     "say": "Let's print both the item we removed, and what's left in the list."
+    },
+    {
+     "run": true,
+     "say": "With no index, pop takes the last item. Charlie was removed, and we still have his name to use.",
+     "caption": "With no index, .pop() takes the last item. Charlie was removed, and we still have his name to use."
+    },
+    {
+     "say": "You can also give pop an index. Index zero is the first item.",
+     "caption": "You can also give .pop() an index. Index 0 is the first item.",
+     "type_code": "\nfirst_player = players.pop(0)\nprint(f\"First removed: {first_player}\")\nprint(f\"The list is now: {players}\")\n"
+    },
+    {
+     "run": true,
+     "say": "Alice came off the front, and only Bob is left.",
+     "shell_highlight": [
+      "First removed",
+      "['Bob']"
+     ]
+    },
+    {
+     "say": "Think of a deck of cards. Pop is like drawing the top card. It leaves the deck, and it's now in your hand.",
+     "caption": "Think of a deck of cards: .pop() is like drawing the top card. It leaves the deck and it's now in your hand.",
+     "shell_highlight": []
+    }
+   ]
+  },
+  {
+   "type": "slide",
+   "heading": "Recap",
+   "beats": [
+    {
+     "bullet": "`len(my_list)` gives the number of items, always up to date",
+     "say": "Quick recap. Len gives the number of items, and it's always up to date.",
+     "caption": "Quick recap. len() gives the number of items, and it's always up to date."
+    },
+    {
+     "bullet": "`my_list.sort()` changes the list in place and returns None",
+     "say": "Sort changes the list in place. Don't save its result, because it's None.",
+     "caption": ".sort() changes the list in place. Don't save its result, because it's None."
+    },
+    {
+     "bullet": "`my_list.pop()` removes the last item and gives it back; `pop(0)` takes the first",
+     "say": "Pop removes an item and gives it back. No index means the last item.",
+     "caption": ".pop() removes an item and gives it back. No index means the last item."
+    },
+    {
+     "say": "Next, try the matching game on the lesson page. Then watch part two, where we walk through the live example and a few more power tools. See you there!",
+     "pause": 1.0
+    }
+   ]
+  }
+ ]
+}
